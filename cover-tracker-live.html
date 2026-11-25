@@ -144,27 +144,29 @@ footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-si
    fav: "h" if the home team is favoured, "a" if the away team is.
    --------------------------------------------------------------- */
 var SLATE={
- week:11, entry:"Storm Surge 0626", bankroll:16600,
+ week:12, entry:"Storm Surge 0626", bankroll:22600,
  games:[
-  {a:"Colts",     h:"Texans",     fav:"h", sp:12.5, when:"Thu 8:15"},
-  {a:"Cardinals", h:"Chiefs",     fav:"h", sp:15.5, when:"Sun 1:00"},
-  {a:"Ravens",    h:"Panthers",   fav:"h", sp:2.5,  when:"Sun 1:00"},
-  {a:"Dolphins",  h:"Bills",      fav:"h", sp:16.5, when:"Sun 1:00"},
-  {a:"Saints",    h:"Bears",      fav:"h", sp:11.5, when:"Sun 1:00"},
-  {a:"Buccaneers",h:"Lions",      fav:"h", sp:7,    when:"Sun 1:00"},
-  {a:"Titans",    h:"Cowboys",    fav:"h", sp:8.5,  when:"Sun 1:00"},
-  {a:"Steelers",  h:"Eagles",     fav:"a", sp:4.5,  when:"Sun 1:00"},
-  {a:"Jets",      h:"Chargers",   fav:"h", sp:3,    when:"Sun 4:05"},
-  {a:"Jaguars",   h:"Giants",     fav:"a", sp:6,    when:"Sun 4:25"},
-  {a:"Raiders",   h:"Broncos",    fav:"h", sp:10,   when:"Sun 4:25"},
-  {a:"Vikings",   h:"49ers",      fav:"h", sp:3,    when:"Sun 8:20"},
-  {a:"Bengals",   h:"Commanders", fav:"a", sp:6.5,  when:"Mon 8:15"}
+  {a:"Packers",   h:"Rams",       fav:"h", sp:2.5,  when:"Wed 8:00"},
+  {a:"Bears",     h:"Lions",      fav:"a", sp:1.5,  when:"Thu 1:00"},
+  {a:"Eagles",    h:"Cowboys",    fav:"h", sp:8.5,  when:"Thu 4:30"},
+  {a:"Chiefs",    h:"Bills",      fav:"h", sp:3,    when:"Thu 8:20"},
+  {a:"Broncos",   h:"Steelers",   fav:"a", sp:3.5,  when:"Fri 3:00"},
+  {a:"Falcons",   h:"Vikings",    fav:"h", sp:7,    when:"Sun 1:00"},
+  {a:"Ravens",    h:"Texans",     fav:"h", sp:7,    when:"Sun 1:00"},
+  {a:"Saints",    h:"Bengals",    fav:"h", sp:10,   when:"Sun 1:00"},
+  {a:"Giants",    h:"Colts",      fav:"a", sp:6.5,  when:"Sun 1:00"},
+  {a:"Jets",      h:"Dolphins",   fav:"a", sp:3.5,  when:"Sun 1:00"},
+  {a:"Titans",    h:"Jaguars",    fav:"h", sp:14.5, when:"Sun 1:00"},
+  {a:"Patriots",  h:"Chargers",   fav:"h", sp:1.5,  when:"Sun 4:05"},
+  {a:"Seahawks",  h:"49ers",      fav:"h", sp:3,    when:"Sun 4:25"},
+  {a:"Commanders",h:"Cardinals",  fav:"a", sp:7,    when:"Sun 4:25"},
+  {a:"Raiders",   h:"Browns",     fav:"h", sp:4.5,  when:"Sun 8:20"},
+  {a:"Panthers",  h:"Buccaneers", fav:"h", sp:3,    when:"Mon 8:15"}
  ],
  // side: "a" or "h" — which team of that game you took
  picks:[
-  {g:1,  side:"h", stake:2000},   // CHIEFS -15.5 vs cardinals
-  {g:10, side:"h", stake:2000},   // BRONCOS -10 vs raiders
-  {g:12, side:"h", stake:2000}    // COMMANDERS +6.5 vs bengals
+  {g:1,  side:"a", stake:2000},   // bears -1.5 at LIONS
+  {g:13, side:"a", stake:2000}    // commanders -7 at CARDINALS
  ]
 };
 
@@ -205,9 +207,10 @@ function signed(n){ return (n>0?"+":n<0?"−":"")+fmt(Math.abs(n)); }
 function half(n){ var a=Math.abs(n); return (n>0?"+":n<0?"−":"")+(a%1?a.toFixed(1):String(a)); }
 
 /* sort key from a game's "when" string, e.g. "Thu 8:15", "Sun 9:30", "Sun 4:25".
-   NFL week order Thu->Mon; times are 12-hour with no am/pm, and the only
-   morning kickoff is the 9:30 international game, so 9-11 is am, else pm. */
-var DAYNUM={Thu:0,Fri:1,Sat:2,Sun:3,Mon:4};
+   NFL week order Wed->Mon (Thanksgiving weeks open Wednesday); times are
+   12-hour with no am/pm, and the only morning kickoffs are the 9:30
+   international games, so 9-11 is am, else pm. */
+var DAYNUM={Wed:0,Thu:1,Fri:2,Sat:3,Sun:4,Mon:5};
 function kickoff(g){
   var m=/^(\w{3})\s+(\d{1,2}):(\d{2})/.exec(g&&g.when||"");
   if(!m) return 9999;
